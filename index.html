@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>余家豪 · 个人介绍</title>
+  <!-- 字体优雅 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <style>
+    /* ========== 全局重置 & 基础 ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: radial-gradient(circle at 30% 10%, #1e1b2e, #0b0a14 80%);
+      color: #e9e7f0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      line-height: 1.7;
+    }
+    /* 主容器 – 模拟卡片容器，限制宽度 */
+    .container {
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* ========== 头部 ========== */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 4rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7C3AED, #4F46E5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-weight: 600;
+      color: #fff;
+      box-shadow: 0 20px 60px rgba(124, 58, 237, 0.3);
+      flex-shrink: 0;
+      /* 模拟头像：首字母 */
+      user-select: none;
+    }
+    .hero-text h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.25rem;
+    }
+    .hero-text .subtitle {
+      font-size: clamp(1rem, 1.2vw, 1.2rem);
+      color: #a5a0b5;
+      font-weight: 400;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+    }
+    .hero-text .subtitle span {
+      background: rgba(124, 58, 237, 0.15);
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      color: #b9a8f0;
+      border: 1px solid rgba(124, 58, 237, 0.2);
+    }
+
+    /* ========== 通用卡片 ========== */
+    .section {
+      margin-bottom: 3.5rem;
+    }
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(124, 58, 237, 0.3), transparent);
+    }
+
+    /* 关于我 */
+    .about-text {
+      max-width: 70ch;
+      font-size: 1.05rem;
+      color: #cfc9de;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 1.5rem 2rem;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(4px);
+    }
+
+    /* 技能标签 */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1rem;
+    }
+    .skill-tag {
+      background: rgba(124, 58, 237, 0.12);
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid rgba(124, 58, 237, 0.15);
+      transition: all 0.2s;
+      cursor: default;
+    }
+    .skill-tag:hover {
+      background: rgba(124, 58, 237, 0.25);
+      transform: translateY(-2px);
+      border-color: #7C3AED;
+    }
+
+    /* 项目卡片 */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+    .project-card {
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 24px;
+      padding: 1.8rem 1.8rem 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 8px 32px rgba(0, 0, 0, 0.2);
+    }
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 20px 60px rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(124, 58, 237, 0.1) inset;
+      border-color: rgba(124, 58, 237, 0.2);
+    }
+    .project-card h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .project-card .tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 0.6rem;
+      margin: 0.8rem 0 1rem;
+    }
+    .project-card .tech span {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.15rem 0.7rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: #b9a8f0;
+    }
+    .project-card p {
+      color: #b5aec9;
+      font-size: 0.95rem;
+    }
+
+    /* 联系 */
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem 2rem;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1rem;
+      color: #cfc9de;
+      text-decoration: none;
+      transition: color 0.2s;
+      border-bottom: 1px solid transparent;
+    }
+    .contact-item:hover {
+      color: #b9a8f0;
+      border-bottom-color: #7C3AED;
+    }
+
+    /* 页脚 */
+    .footer {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      text-align: center;
+      font-size: 0.85rem;
+      color: #5f5975;
+    }
+
+    /* ========== 滚动淡入动画 ========== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========== 鼠标跟随光晕（点缀） ========== */
+    .glow {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: -1;
+      transition: left 0.1s, top 0.1s;
+    }
+
+    /* 小屏适配 */
+    @media (max-width: 640px) {
+      .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.2rem;
+      }
+      .avatar {
+        width: 90px;
+        height: 90px;
+        font-size: 2.5rem;
+      }
+      .about-text {
+        padding: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- 装饰光晕 -->
+<div class="glow" id="glow"></div>
+
+<div class="container">
+  <!-- ===== HERO ===== -->
+  <header class="hero">
+    <div class="avatar">余</div>
+    <div class="hero-text">
+      <h1>余家豪</h1>
+      <div class="subtitle">
+        <span>软件工程 · 本科</span>
+        <span>江西科技学院</span>
+        <span>2024 – 2026</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== 关于我 ===== -->
+  <section class="section fade-in">
+    <div class="section-title">关于我</div>
+    <div class="about-text">
+      <p>
+        系统学习软件工程、数据库、数据结构等专业基础，参与多门课程小组项目，具备需求梳理、文档编写与团队协作能力。
+        课余自主练习编程，学习态度踏实，适应力强，能够快速接收新知识。现于南昌稳订科技有限公司担任技术实习生，
+        运用 Python 和 SQL 辅助运营，熟悉企业后台协作流程。
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== 技能 ===== -->
+  <section class="section fade-in">
+    <div class="section-title">技术栈 · 工具</div>
+    <div class="skills">
+      <span class="skill-tag">Spring Boot</span>
+      <span class="skill-tag">Vue + TypeScript</span>
+      <span class="skill-tag">MySQL</span>
+      <span class="skill-tag">Python</span>
+      <span class="skill-tag">SQL</span>
+      <span class="skill-tag">Git</span>
+      <span class="skill-tag">AI 辅助开发 (Cursor)</span>
+    </div>
+  </section>
+
+  <!-- ===== 项目 ===== -->
+  <section class="section fade-in">
+    <div class="section-title">项目经历</div>
+    <div class="project-grid">
+      <div class="project-card">
+        <h3>农产品种植学习平台</h3>
+        <div class="tech"><span>Spring Boot</span><span>Vue+TS</span><span>MySQL</span></div>
+        <p>
+          基于微信小程序的农产品种植学习平台设计与实现。负责后端接口开发与前端部分页面，
+          实现了课程展示、学习记录等功能。
+        </p>
+      </div>
+      <div class="project-card">
+        <h3>销售数据自动化汇总</h3>
+        <div class="tech"><span>Python</span><span>SQL</span></div>
+        <p>
+          实习期间编写 Python 脚本自动抓取销售数据并汇总，利用 SQL 分析订单信息，
+          辅助运营决策，提升效率约 30%。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 联系方式 ===== -->
+  <section class="section fade-in">
+    <div class="section-title">联系我</div>
+    <div class="contact-links">
+      <a href="mailto:a2336922127@163.com" class="contact-item">📧 a2336922127@163.com</a>
+      <span class="contact-item">📞 18370373661</span>
+      <span class="contact-item">📍 江西 · 南昌</span>
+      <!-- 可添加 GitHub 等 -->
+    </div>
+  </section>
+
+  <footer class="footer">
+    © 2026 余家豪 · 用 AI 工具 Cursor 构建 · 部署于 Netlify
+  </footer>
+</div>
+
+<script>
+  // ===== 鼠标跟随光晕 =====
+  const glow = document.getElementById('glow');
+  document.addEventListener('mousemove', (e) => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  });
+
+  // ===== 滚动淡入（Intersection Observer） =====
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.2 });
+  fadeEls.forEach(el => observer.observe(el));
+
+  // 手动触发一次，让首屏可见元素立即显示
+  setTimeout(() => {
+    fadeEls.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight) {
+        el.classList.add('visible');
+      }
+    });
+  }, 100);
+</script>
+</body>
+</html>
